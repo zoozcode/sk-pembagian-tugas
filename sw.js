@@ -2,7 +2,7 @@
    Naikkan VERSI setiap kali file aplikasi diganti agar cache lama terhapus. */
 const VERSI = 'jt-v1';
 const FILE = ['./', './index.html', './style.css', './script.js', './storage.js', './config.js',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+  './manifest.webmanifest', './image/logo-jt.png' , './image/logo-jt.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
