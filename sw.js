@@ -1,11 +1,15 @@
 /* Service worker Jurnal Tendik.
    Naikkan VERSI setiap kali file aplikasi diganti agar cache lama terhapus. */
-const VERSI = 'jt-v1';
+const VERSI = 'jt-v2';
 const FILE = ['./', './index.html', './style.css', './script.js', './storage.js', './config.js',
-  './manifest.webmanifest', './image/logo-jt.png' , './image/logo-jt.png'];
+  './manifest.webmanifest', './image/logo-jt.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(VERSI)
+      .then(c => Promise.allSettled(FILE.map(f => c.add(f))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
