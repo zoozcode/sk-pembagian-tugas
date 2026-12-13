@@ -1,0 +1,77 @@
+/* Halaman masuk: kolom foto pegawai di kiri, kartu masuk di kanan.
+   Dimuat setelah style.css, jadi aturan di sini menimpa tampilan lama. */
+
+/* Saat layar masuk tampil, header lama disembunyikan; hanya status koneksi di pojok kanan atas. */
+body:has(#login:not([hidden])){
+  background:
+    radial-gradient(900px 500px at 8% -10%, color-mix(in srgb,var(--brand) 22%,transparent), transparent 60%),
+    radial-gradient(800px 500px at 100% 110%, color-mix(in srgb,var(--brand) 30%,transparent), transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+body:has(#login:not([hidden])) .app{max-width:1040px;position:relative}
+body:has(#login:not([hidden])) .top{position:absolute;top:14px;right:0;padding:0;z-index:2}
+body:has(#login:not([hidden])) .top .mark,
+body:has(#login:not([hidden])) .top .grow,
+body:has(#login:not([hidden])) .top .who{display:none}
+
+.login{display:block;padding-block:64px 24px}
+.lgrid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 24px 60px -24px rgba(8,50,60,.35);overflow:hidden;min-height:560px;
+}
+
+/* ---- kolom gambar: tiga kartu ---- */
+.lart{
+  position:relative;display:grid;place-items:center;padding:40px 30px;overflow:hidden;
+  background:linear-gradient(160deg,var(--brand-soft),var(--surface2) 70%);
+}
+.lart::before{
+  content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--brand) 28%,transparent),transparent 70%);
+}
+.stack{position:relative;width:min(100%,460px);aspect-ratio:1/1.1}
+.ph{
+  position:absolute;border-radius:22px;overflow:hidden;background:#8dbac6;
+  box-shadow:0 18px 36px -14px rgba(8,50,60,.55);border:3px solid #fff;
+}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.p1{left:0;top:15%;width:33%;height:64%;transform:rotate(-6deg)}
+.ph.p2{left:30.5%;top:7%;width:39%;height:82%;z-index:2}
+.ph.p3{right:0;top:17%;width:33%;height:62%;transform:rotate(6deg)}
+.bub{
+  position:absolute;z-index:4;display:flex;align-items:center;gap:7px;
+  background:#fff;color:#14232b;border-radius:99px;padding:8px 14px;
+  font-size:13px;font-weight:600;box-shadow:0 8px 22px -8px rgba(8,50,60,.45);
+}
+.bub svg{width:16px;height:16px;flex:none}
+.bub.b1{left:-2%;top:0;color:#0e5a6b}
+.bub.b2{right:-2%;top:6%;background:#0e5a6b;color:#fff}
+.bub.b3{left:6%;bottom:1%}
+
+/* ---- kartu masuk ---- */
+.lgrid .lcard{
+  max-width:none;border:0;border-radius:0;box-shadow:none;background:var(--surface);
+  padding:44px clamp(24px,5vw,56px);display:flex;flex-direction:column;justify-content:center;
+}
+.lgrid .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px;text-align:center}
+.lgrid .brand img{width:64px;height:64px;object-fit:contain;border-radius:14px}
+.lgrid .brand h2{font-size:30px;color:var(--brand);letter-spacing:-.01em;margin:0}
+.lgrid .brand p{margin:0;color:var(--muted);font-size:13px}
+.lgrid .seg{margin-bottom:10px}
+.lgrid .lbl{margin-top:10px}
+.lgrid input[type=text],.lgrid input[type=password],.lgrid select{padding:11px 12px;border-radius:8px}
+.lgrid .btn{width:100%;padding:11px 14px;border-radius:8px;font-weight:600}
+.lgrid .lnk{align-self:center;margin-top:16px}
+.lgrid .lfoot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+.lgrid .lfoot p{margin:0 0 10px}
+.lgrid .lfoot small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+
+/* ---- layar kecil: foto disembunyikan, kartu penuh ---- */
+@media (max-width:860px){
+  .login{padding-block:52px 16px}
+  .lgrid{grid-template-columns:1fr;min-height:0;border-radius:18px}
+  .lart{display:none}
+  .lgrid .lcard{padding:30px 22px}
+}

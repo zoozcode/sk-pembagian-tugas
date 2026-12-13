@@ -14,6 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="login.css" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0f5d6b" />
     <link rel="icon" href="./image/logo-jt.png" />
@@ -48,67 +49,97 @@
       </header>
 
       <section class="login" id="login">
-        <div class="lcard">
-          <h2>Masuk</h2>
-          <div class="seg">
-            <button
-              type="button"
-              data-a="lrole"
-              data-r="member"
-              aria-pressed="true"
-            >
-              Anggota
-            </button>
-            <button
-              type="button"
-              data-a="lrole"
-              data-r="admin"
-              aria-pressed="false"
-            >
-              Admin
-            </button>
+        <div class="lgrid">
+          <!-- Kolom gambar: tiga kartu, file image/ilustrasi-1.svg sampai 3 (boleh diganti foto asli). -->
+          <div class="lart" aria-hidden="true">
+            <div class="stack">
+              <div class="ph p1"><img src="image/ilustrasi-1.svg" alt="" /></div>
+              <div class="ph p2"><img src="image/ilustrasi-2.svg" alt="" /></div>
+              <div class="ph p3"><img src="image/ilustrasi-3.svg" alt="" /></div>
+              <span class="bub b1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></svg>
+                Jurnal harian
+              </span>
+              <span class="bub b2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                Terverifikasi
+              </span>
+              <span class="bub b3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                Foto kegiatan
+              </span>
+            </div>
           </div>
-          <form id="f-login" autocomplete="off">
-            <div id="lm">
-              <label class="lbl" for="lNama">Nama</label>
-              <select id="lNama">
-                <option value="">Pilih nama Anda</option>
-              </select>
+
+          <div class="lcard">
+            <div class="brand">
+              <img src="image/logo-jt.png" alt="" />
+              <h2>Jurnal Tendik</h2>
+              <p>SMK Negeri 1 Jepara</p>
             </div>
-            <div id="la" hidden>
-              <label class="lbl" for="lMail">Email</label>
-              <input
-                type="text"
-                id="lMail"
-                inputmode="email"
-                placeholder="Email admin"
-              />
+            <div class="seg">
+              <button
+                type="button"
+                data-a="lrole"
+                data-r="member"
+                aria-pressed="true"
+              >
+                Anggota
+              </button>
+              <button
+                type="button"
+                data-a="lrole"
+                data-r="admin"
+                aria-pressed="false"
+              >
+                Admin
+              </button>
             </div>
-            <label class="lbl" for="lPass" id="lPassLbl">Password</label>
-            <input type="password" id="lPass" autocomplete="off" />
-            <div id="lnew" hidden>
-              <label class="lbl" for="lPass2">Ulangi password baru</label>
-              <input type="password" id="lPass2" autocomplete="off" />
+            <form id="f-login" autocomplete="off">
+              <div id="lm">
+                <label class="lbl" for="lNama">Nama</label>
+                <select id="lNama">
+                  <option value="">Pilih nama Anda</option>
+                </select>
+              </div>
+              <div id="la" hidden>
+                <label class="lbl" for="lMail">Email</label>
+                <input
+                  type="text"
+                  id="lMail"
+                  inputmode="email"
+                  placeholder="Email admin"
+                />
+              </div>
+              <label class="lbl" for="lPass" id="lPassLbl">Password</label>
+              <input type="password" id="lPass" autocomplete="off" />
+              <div id="lnew" hidden>
+                <label class="lbl" for="lPass2">Ulangi password baru</label>
+                <input type="password" id="lPass2" autocomplete="off" />
+              </div>
+              <div class="lhint" id="lnewmsg" hidden>
+                Akun ini belum punya password. Buat password Anda sendiri
+                (minimal 6 karakter). Password tersimpan, jadi lain kali masuk
+                dengan password ini.
+              </div>
+              <div class="lerr" id="lerr" hidden></div>
+              <button class="btn" type="submit" id="b-login">Masuk</button>
+            </form>
+            <button type="button" class="lnk" data-a="lupa">
+              Lupa password?
+            </button>
+            <p id="lhelp" hidden>
+              Hubungi admin untuk reset. Setelah direset, Anda membuat password
+              baru saat masuk berikutnya.
+            </p>
+            <div class="lfoot">
+              <p>
+                Masuk pertama kali? Pilih nama, lalu buat password sendiri.
+                Password itu dipakai untuk masuk berikutnya.
+              </p>
+             
             </div>
-            <div class="lhint" id="lnewmsg" hidden>
-              Akun ini belum punya password. Buat password Anda sendiri (minimal
-              6 karakter). Password tersimpan, jadi lain kali masuk dengan
-              password ini.
-            </div>
-            <div class="lerr" id="lerr" hidden></div>
-            <button class="btn" type="submit" id="b-login">Masuk</button>
-          </form>
-          <button type="button" class="lnk" data-a="lupa">
-            Lupa password?
-          </button>
-          <p id="lhelp" hidden>
-            Hubungi admin untuk reset. Setelah direset, Anda membuat password
-            baru saat masuk berikutnya.
-          </p>
-          <p>
-            Masuk pertama kali: pilih nama, lalu buat password sendiri. Password
-            itu dipakai untuk masuk berikutnya.
-          </p>
+          </div>
         </div>
       </section>
 
