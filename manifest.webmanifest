@@ -1,0 +1,17 @@
+{
+  "name": "Jurnal Kegiatan Tenaga Kependidikan SMKN 1 Jepara",
+  "short_name": "Jurnal Tendik",
+  "description": "Jurnal harian tenaga kependidikan SMKN 1 Jepara",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f5d6b",
+  "theme_color": "#0f5d6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
