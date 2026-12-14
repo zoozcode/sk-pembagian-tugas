@@ -15,6 +15,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="admin.css" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0f5d6b" />
     <link rel="icon" href="./image/logo-jt.png" />
@@ -33,6 +34,9 @@
   <body>
     <div class="app">
       <header class="top">
+        <button class="nav-btn" id="navBtn" type="button" aria-label="Buka atau tutup menu" aria-controls="sidenav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
         <div class="mark" aria-hidden="true">TU</div>
         <div class="grow">
           <h1>Jurnal Kegiatan Tenaga Kependidikan</h1>
@@ -41,6 +45,7 @@
             800/050/2026 rev 01
           </p>
         </div>
+        <div class="pgt" id="pgTitle" aria-live="polite"></div>
         <span class="who" id="who" hidden></span>
         <span class="conn" id="conn">memuat…</span>
         <button class="btn alt sm" id="b-out" data-a="logout" hidden>
@@ -145,7 +150,16 @@
       </section>
 
       <div id="main" hidden>
-        <nav class="tabs" role="tablist">
+        <nav class="tabs" role="tablist" id="sidenav">
+          <div class="side-brand" role="presentation">
+            <img src="image/logo-jt.png" alt="" />
+            <div><b>Jurnal Tendik</b><small>SMK Negeri 1 Jepara</small></div>
+          </div>
+          <div class="side-user" role="presentation">
+            <i aria-hidden="true"></i>
+            <div><b>Administrator</b><small>Pengelola jurnal</small></div>
+          </div>
+          <div class="side-label" role="presentation">Menu</div>
           <button role="tab" data-a="tab" data-t="isi" aria-selected="true">
             Isi Jurnal
           </button>
@@ -525,10 +539,59 @@
       ><img id="lbi" alt="Foto kegiatan" />
     </div>
     <div id="toast" hidden></div>
+    <div class="scrim" id="scrim"></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
     <script src="config.js"></script>
     <script src="storage.js"></script>
     <script src="script.js"></script>
+
+    <script>
+      /* Mode admin: pasang kelas is-admin, judul halaman, dan buka/tutup sidebar. */
+      (function () {
+        var b = document.body,
+          main = document.getElementById("main"),
+          tv = document.getElementById("tab-verif"),
+          nav = document.getElementById("sidenav"),
+          btn = document.getElementById("navBtn"),
+          scrim = document.getElementById("scrim"),
+          pg = document.getElementById("pgTitle");
+        var wide = window.matchMedia("(min-width:961px)");
+        function isAdmin() { return !main.hidden && !tv.hidden; }
+        function title() {
+          var a = nav.querySelector('button[aria-selected="true"]');
+          pg.innerHTML = a && isAdmin()
+            ? "<b>" + a.textContent.trim() + "</b><small>SMK Negeri 1 Jepara \u00b7 Tahun Pelajaran 2026/2027</small>"
+            : "";
+        }
+        function state() {
+          var open = wide.matches ? !b.classList.contains("nav-collapsed") : b.classList.contains("nav-open");
+          btn.setAttribute("aria-expanded", String(open));
+        }
+        function sync() {
+          var on = isAdmin();
+          b.classList.toggle("is-admin", on);
+          if (!on) b.classList.remove("nav-open", "nav-collapsed");
+          title(); state();
+        }
+        btn.addEventListener("click", function () {
+          b.classList.toggle(wide.matches ? "nav-collapsed" : "nav-open");
+          state();
+        });
+        scrim.addEventListener("click", function () { b.classList.remove("nav-open"); state(); });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest('button[data-a="tab"]')) { b.classList.remove("nav-open"); state(); }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { b.classList.remove("nav-open"); state(); }
+        });
+        wide.addEventListener && wide.addEventListener("change", function () { b.classList.remove("nav-open"); state(); });
+        var mo = new MutationObserver(sync);
+        mo.observe(main, { attributes: true, attributeFilter: ["hidden"] });
+        mo.observe(tv, { attributes: true, attributeFilter: ["hidden"] });
+        mo.observe(nav, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+        sync();
+      })();
+    </script>
   </body>
 </html>

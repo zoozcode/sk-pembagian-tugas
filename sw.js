@@ -1,8 +1,7 @@
-/* Service worker Jurnal Tendik.
-   Naikkan VERSI setiap kali file aplikasi diganti agar cache lama terhapus. */
-const VERSI = 'jt-v2';
-const FILE = ['./', './index.html', './style.css', './script.js', './storage.js', './config.js',
-  './manifest.webmanifest', './image/logo-jt.png'];
+/* Service worker Jurnal Tendik. Naikkan VERSI setiap kali file aplikasi diganti. */
+const VERSI = 'jt-v6';
+const FILE = ['./', './index.html', './style.css', './login.css', './admin.css', './script.js', './storage.js', './config.js',
+  './manifest.webmanifest', './image/logo-jt.png', './image/ilustrasi-1.svg', './image/ilustrasi-2.svg', './image/ilustrasi-3.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -25,7 +24,6 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Data Firebase/Firestore selalu langsung ke jaringan (jangan di-cache).
   if (url.origin !== location.origin && !/cdnjs\.cloudflare\.com|gstatic\.com/.test(url.host)) return;
-  // File aplikasi: coba jaringan dulu supaya selalu terbaru, cadangan dari cache saat offline.
   e.respondWith(
     fetch(req).then(res => {
       if (res && res.ok) { const salinan = res.clone(); caches.open(VERSI).then(c => c.put(req, salinan)); }
