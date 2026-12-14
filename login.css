@@ -32,14 +32,14 @@ body:has(#login:not([hidden])) .top .who{display:none}
   background:radial-gradient(circle,color-mix(in srgb,var(--brand) 28%,transparent),transparent 70%);
 }
 .stack{position:relative;width:min(100%,460px);aspect-ratio:1/1.1}
-.ph{
+.lart .ph{
   position:absolute;border-radius:22px;overflow:hidden;background:#8dbac6;
   box-shadow:0 18px 36px -14px rgba(8,50,60,.55);border:3px solid #fff;
 }
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.p1{left:0;top:15%;width:33%;height:64%;transform:rotate(-6deg)}
-.ph.p2{left:30.5%;top:7%;width:39%;height:82%;z-index:2}
-.ph.p3{right:0;top:17%;width:33%;height:62%;transform:rotate(6deg)}
+.lart .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lart .ph.p1{left:0;top:15%;width:33%;height:64%;transform:rotate(-6deg)}
+.lart .ph.p2{left:30.5%;top:7%;width:39%;height:82%;z-index:2}
+.lart .ph.p3{right:0;top:17%;width:33%;height:62%;transform:rotate(6deg)}
 .bub{
   position:absolute;z-index:4;display:flex;align-items:center;gap:7px;
   background:#fff;color:#14232b;border-radius:99px;padding:8px 14px;
