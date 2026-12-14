@@ -1,0 +1,83 @@
+/* Tampilan anggota: bilah atas, tab pil, formulir dua kolom di layar lebar, tab bawah di HP.
+   Dimuat setelah admin.css. Aktif saat anggota masuk (kelas is-member dari skrip di index.html). */
+:root{--i-edit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E")}
+
+body.is-member{padding-inline:0;padding-bottom:0}
+body.is-member .app{max-width:none;margin:0;padding-bottom:40px}
+body.is-member .top{
+  position:sticky;top:0;z-index:30;flex-wrap:nowrap;gap:14px;margin:0;padding:12px 28px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+body.is-member .top .mark{width:40px;height:40px;border-radius:12px;font-size:16px;background:linear-gradient(135deg,#0e5a6b,#1b8fa3);color:#fff}
+body.is-member .top h1{font-size:18px}
+body.is-member .top p{font-size:12px}
+body.is-member .top .who{padding:6px 12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+
+/* tab berbentuk pil */
+body.is-member .tabs{display:flex;gap:6px;align-items:center;margin:0;padding:14px 28px 0;border:0;overflow-x:auto;scrollbar-width:none}
+body.is-member .tabs::-webkit-scrollbar{display:none}
+body.is-member .tabs button{
+  display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 16px;border:1px solid transparent;border-radius:99px;
+  background:transparent;color:var(--muted);font-family:var(--f-body);font-size:14.5px;font-weight:600;white-space:nowrap;
+  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
+}
+body.is-member .tabs button::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+body.is-member .tabs button[data-t="isi"]{--ic:var(--i-edit)}
+body.is-member .tabs button[data-t="lapm"]{--ic:var(--i-chart)}
+body.is-member .tabs button[data-t="akun"]{--ic:var(--i-user)}
+body.is-member .tabs button:hover{background:var(--brand-soft);color:var(--brand)}
+body.is-member .tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+body.is-member .tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 40%,transparent);outline-offset:2px}
+/* tombol Keluar: latar merah */
+body.is-member .tabs .logout{--ic:var(--i-logout);margin-left:auto;background:#d64545;border-color:#d64545;color:#fff}
+body.is-member .tabs .logout:hover{background:#bf3636;border-color:#bf3636;color:#fff}
+
+body.is-member .panel{padding:18px 28px 0}
+body.is-member .step{border-radius:16px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--card-shadow);padding:20px 22px}
+body.is-member .nm{border-radius:12px}
+body.is-member .jobcard{border-radius:12px}
+body.is-member .chip{transition:background .15s var(--ease),border-color .15s var(--ease)}
+body.is-member .pg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+body.is-member .ph{border-radius:12px}
+body.is-member .actions{
+  position:sticky;bottom:0;z-index:20;justify-content:flex-end;margin:10px -28px 0;padding:12px 28px calc(12px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+}
+
+/* layar lebar: formulir dua kolom */
+@media (min-width:1100px){
+  body.is-member #fs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;column-gap:18px;align-items:start}
+  body.is-member #fs .step{margin-bottom:16px}
+  body.is-member #fs .step:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  body.is-member #fs .step:nth-child(2){grid-column:2;grid-row:1}
+  body.is-member #fs .step:nth-child(3){grid-column:2;grid-row:2 / span 3}
+  body.is-member #fs .step:nth-child(4){grid-column:1;grid-row:3}
+  body.is-member #fs .step:nth-child(5){grid-column:1;grid-row:4}
+}
+
+/* HP: tab di bawah, Keluar di pojok kanan atas */
+@media (max-width:720px){
+  body.is-member .app{padding-bottom:84px}
+  body.is-member .top{padding:10px 14px;padding-right:112px;gap:10px}
+  body.is-member .top .grow{min-width:0}
+  body.is-member .top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.is-member .top p,body.is-member .top .conn,body.is-member .top .who{display:none}
+  body.is-member .tabs{
+    position:fixed;inset:auto 0 0 0;z-index:40;justify-content:space-around;gap:4px;overflow:visible;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);
+    border-top:1px solid var(--line);box-shadow:0 -10px 28px -14px rgba(16,42,50,.3);
+  }
+  body.is-member .tabs button{flex:1;flex-direction:column;gap:3px;padding:7px 4px;border:0;border-radius:12px;font-size:11.5px;text-align:center;white-space:normal}
+  body.is-member .tabs button::before{width:22px;height:22px}
+  body.is-member .tabs button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
+  body.is-member .tabs .logout{position:fixed;top:9px;right:12px;z-index:50;flex:none;flex-direction:row;gap:6px;margin:0;padding:7px 12px;font-size:13px;border:0;text-align:left}
+  body.is-member .tabs .logout::before{width:16px;height:16px}
+  body.is-member .tabs .logout[aria-selected]{background:#d64545;color:#fff}
+  body.is-member .panel{padding:14px 14px 0}
+  body.is-member .step{padding:16px}
+  body.is-member .actions{bottom:calc(64px + env(safe-area-inset-bottom,0px));margin-inline:-14px;padding-inline:14px;justify-content:stretch}
+  body.is-member .actions .btn{flex:1}
+  body.is-member #toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){body.is-member .tabs button,body.is-member .chip{transition:none}}

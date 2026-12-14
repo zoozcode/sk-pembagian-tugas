@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="login.css" />
     <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="member.css" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0f5d6b" />
     <link rel="icon" href="./image/logo-jt.png" />
@@ -48,9 +49,7 @@
         <div class="pgt" id="pgTitle" aria-live="polite"></div>
         <span class="who" id="who" hidden></span>
         <span class="conn" id="conn">memuat…</span>
-        <button class="btn alt sm" id="b-out" data-a="logout" hidden>
-          Keluar
-        </button>
+        
       </header>
 
       <section class="login" id="login">
@@ -203,6 +202,9 @@
           </button>
           <button role="tab" data-a="tab" data-t="akun" aria-selected="false">
             Akun
+          </button>
+          <button type="button" class="logout" id="b-out" data-a="logout" hidden>
+            Keluar
           </button>
         </nav>
 
@@ -558,6 +560,7 @@
           pg = document.getElementById("pgTitle");
         var wide = window.matchMedia("(min-width:961px)");
         function isAdmin() { return !main.hidden && !tv.hidden; }
+        function isMember() { return !main.hidden && tv.hidden; }
         function title() {
           var a = nav.querySelector('button[aria-selected="true"]');
           pg.innerHTML = a && isAdmin()
@@ -571,6 +574,7 @@
         function sync() {
           var on = isAdmin();
           b.classList.toggle("is-admin", on);
+          b.classList.toggle("is-member", isMember());
           if (!on) b.classList.remove("nav-open", "nav-collapsed");
           title(); state();
         }

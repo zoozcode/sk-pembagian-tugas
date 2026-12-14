@@ -1,6 +1,6 @@
 /* Service worker Jurnal Tendik. Naikkan VERSI setiap kali file aplikasi diganti. */
-const VERSI = 'jt-v6';
-const FILE = ['./', './index.html', './style.css', './login.css', './admin.css', './script.js', './storage.js', './config.js',
+const VERSI = 'jt-v9';
+const FILE = ['./', './index.html', './style.css', './login.css', './admin.css', './member.css', './script.js', './storage.js', './config.js',
   './manifest.webmanifest', './image/logo-jt.png', './image/ilustrasi-1.svg', './image/ilustrasi-2.svg', './image/ilustrasi-3.svg'];
 
 self.addEventListener('install', e => {
