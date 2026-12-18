@@ -47,6 +47,17 @@
   var avaImg = ava.firstChild,
     avaIni = ava.lastChild;
 
+  // Foto juga tampil di kartu pengguna pada sidebar admin
+  var sideUser = document.querySelector(".side-user i"),
+    sideImg = null,
+    sub = document.querySelector(".mp-id p");
+  if (sideUser) {
+    sideImg = document.createElement("img");
+    sideImg.alt = "";
+    sideImg.hidden = true;
+    sideUser.appendChild(sideImg);
+  }
+
   var drop = $("mpDrop"),
     file = $("mpFile"),
     save = $("mpSave"),
@@ -97,7 +108,8 @@
   }
 
   function render() {
-    var m = b.classList.contains("is-member"),
+    var adm = b.classList.contains("is-admin"),
+      m = adm || b.classList.contains("is-member"),
       n = name();
     if (n !== lastName) {
       pending = "";
@@ -108,6 +120,16 @@
     paint(avaImg, avaIni, saved, n);
     paint($("mpAvaImg"), $("mpAvaIni"), saved, n);
     paint($("mpPrev"), $("mpPrevIni"), pending || saved, n);
+    if (sideImg) {
+      if (saved) sideImg.src = saved;
+      else sideImg.removeAttribute("src");
+      sideImg.hidden = !saved;
+      sideUser.classList.toggle("has-ph", !!saved);
+    }
+    if (sub)
+      sub.textContent =
+        (adm ? "Administrator" : "Tenaga Kependidikan") +
+        " · SMK Negeri 1 Jepara";
     $("mpNama").textContent = n || "Profil Saya";
     $("mpNamaIn").value = n;
     save.disabled = !pending;

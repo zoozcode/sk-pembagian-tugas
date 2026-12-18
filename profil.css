@@ -25,11 +25,25 @@
   display: block;
 }
 
-/* Blok profil */
+/* Foto di kartu pengguna sidebar admin */
+.side-user i {
+  overflow: hidden;
+}
+.side-user i img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.is-admin .side-user i.has-ph::before {
+  display: none;
+}
+
+/* Blok profil (admin dan anggota) */
 .mprofil {
   display: none;
 }
-body.is-member .mprofil {
+body:is(.is-admin, .is-member) .mprofil {
   display: block;
   margin-bottom: 6px;
 }
