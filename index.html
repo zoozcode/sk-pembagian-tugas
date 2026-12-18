@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="admin.css" />
     <link rel="stylesheet" href="member.css" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="profil.css" />
     <meta name="theme-color" content="#0f5d6b" />
     <link rel="icon" href="./image/logo-jt.png" />
     <link rel="apple-touch-icon" href="./image/logo-jt.png" />
@@ -35,18 +36,31 @@
   <body>
     <div class="app">
       <header class="top">
-        <button class="nav-btn" id="navBtn" type="button" aria-label="Buka atau tutup menu" aria-controls="sidenav" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <button
+          class="nav-btn"
+          id="navBtn"
+          type="button"
+          aria-label="Buka atau tutup menu"
+          aria-controls="sidenav"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
         </button>
         <div class="mark" aria-hidden="true">TU</div>
         <div class="grow">
           <h1>Jurnal Kegiatan Tenaga Kependidikan</h1>
-         
         </div>
         <div class="pgt" id="pgTitle" aria-live="polite"></div>
         <span class="who" id="who" hidden></span>
         <span class="conn" id="conn">memuat…</span>
-        
       </header>
 
       <section class="login" id="login">
@@ -54,24 +68,58 @@
           <!-- Kolom gambar: tiga kartu, file image/ilustrasi-1.svg sampai 3 (boleh diganti foto asli). -->
           <div class="lart" aria-hidden="true">
             <div class="stack">
-              <div class="ph p1"><img src="image/ilustrasi-1.svg" alt="" /></div>
-              <div class="ph p2"><img src="image/ilustrasi-2.svg" alt="" /></div>
-              <div class="ph p3"><img src="image/ilustrasi-3.svg" alt="" /></div>
+              <div class="ph p1">
+                <img src="image/ilustrasi-1.svg" alt="" />
+              </div>
+              <div class="ph p2">
+                <img src="image/ilustrasi-2.svg" alt="" />
+              </div>
+              <div class="ph p3">
+                <img src="image/ilustrasi-3.svg" alt="" />
+              </div>
               <span class="bub b1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 5h16v14H4z" />
+                  <path d="M8 10h8M8 14h5" />
+                </svg>
                 Jurnal harian
               </span>
               <span class="bub b2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
                 Terverifikasi
               </span>
               <span class="bub b3">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 8h3l2-2h6l2 2h3v11H4z" />
+                  <circle cx="12" cy="13" r="3.2" />
+                </svg>
                 Foto kegiatan
               </span>
             </div>
           </div>
-          
 
           <div class="lcard">
             <div class="brand">
@@ -139,7 +187,6 @@
                 Masuk pertama kali? Pilih nama, lalu buat password sendiri.
                 Password itu dipakai untuk masuk berikutnya.
               </p>
-             
             </div>
           </div>
         </div>
@@ -200,7 +247,13 @@
           <button role="tab" data-a="tab" data-t="akun" aria-selected="false">
             Akun
           </button>
-          <button type="button" class="logout" id="b-out" data-a="logout" hidden>
+          <button
+            type="button"
+            class="logout"
+            id="b-out"
+            data-a="logout"
+            hidden
+          >
             Keluar
           </button>
         </nav>
@@ -493,6 +546,47 @@
         </section>
 
         <section class="panel" id="p-akun" hidden>
+          <div class="mprofil" id="mprofil">
+  <div class="mp-hero">
+    <div class="mp-ava" id="mpAva">
+      <img id="mpAvaImg" alt="" hidden /><span id="mpAvaIni"></span>
+    </div>
+    <div class="mp-id">
+      <h2 id="mpNama">Profil Saya</h2>
+      <p>Tenaga Kependidikan · SMK Negeri 1 Jepara</p>
+    </div>
+    <button type="button" class="btn" id="mpEdit">Ganti foto</button>
+  </div>
+
+  <div class="exp mp-card">
+    <h3>Informasi pribadi</h3>
+    <p>Foto profil tampil di bagian atas halaman, di samping nama Anda.</p>
+    <div class="mp-grid">
+      <div>
+        <label class="lbl" for="mpNamaIn">Nama</label>
+        <input type="text" id="mpNamaIn" readonly />
+      </div>
+      <div>
+        <div class="mp-l" id="mpLbl">Foto profil</div>
+        <div class="mp-drop" id="mpDrop" role="button" tabindex="0" aria-labelledby="mpLbl">
+          <div class="mp-prev">
+            <img id="mpPrev" alt="" hidden /><span id="mpPrevIni"></span>
+          </div>
+          <div class="mp-dtxt">
+            <b><span>Klik untuk unggah</span> atau seret foto ke sini</b>
+            <small>JPG atau PNG. Otomatis dipotong persegi dan dikecilkan ke 320×320 px.</small>
+          </div>
+        </div>
+        <input type="file" id="mpFile" accept="image/*" hidden />
+        <p class="mp-st" id="mpSt"></p>
+      </div>
+    </div>
+    <div class="eact">
+      <button type="button" class="btn" id="mpSave" disabled>Simpan foto</button>
+      <button type="button" class="btn no" id="mpDel" hidden>Hapus foto</button>
+    </div>
+  </div>
+</div>
           <div id="pwbanner" class="banner" hidden>
             <span class="pill st-menunggu">Perlu diganti</span
             ><span
@@ -540,10 +634,12 @@
     <div id="toast" hidden></div>
     <div class="scrim" id="scrim"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
     <script src="config.js"></script>
     <script src="storage.js"></script>
     <script src="script.js"></script>
+    <script src="profil.js"></script>
 
     <script>
       /* Mode admin: pasang kelas is-admin, judul halaman, dan buka/tutup sidebar. */
@@ -556,16 +652,25 @@
           scrim = document.getElementById("scrim"),
           pg = document.getElementById("pgTitle");
         var wide = window.matchMedia("(min-width:961px)");
-        function isAdmin() { return !main.hidden && !tv.hidden; }
-        function isMember() { return !main.hidden && tv.hidden; }
+        function isAdmin() {
+          return !main.hidden && !tv.hidden;
+        }
+        function isMember() {
+          return !main.hidden && tv.hidden;
+        }
         function title() {
           var a = nav.querySelector('button[aria-selected="true"]');
-          pg.innerHTML = a && isAdmin()
-            ? "<b>" + a.textContent.trim() + "</b><small>SMK Negeri 1 Jepara \u00b7 Tahun Pelajaran 2026/2027</small>"
-            : "";
+          pg.innerHTML =
+            a && isAdmin()
+              ? "<b>" +
+                a.textContent.trim() +
+                "</b><small>SMK Negeri 1 Jepara \u00b7 Tahun Pelajaran 2026/2027</small>"
+              : "";
         }
         function state() {
-          var open = wide.matches ? !b.classList.contains("nav-collapsed") : b.classList.contains("nav-open");
+          var open = wide.matches
+            ? !b.classList.contains("nav-collapsed")
+            : b.classList.contains("nav-open");
           btn.setAttribute("aria-expanded", String(open));
         }
         function sync() {
@@ -573,25 +678,77 @@
           b.classList.toggle("is-admin", on);
           b.classList.toggle("is-member", isMember());
           if (!on) b.classList.remove("nav-open", "nav-collapsed");
-          title(); state();
+          title();
+          state();
         }
         btn.addEventListener("click", function () {
           b.classList.toggle(wide.matches ? "nav-collapsed" : "nav-open");
           state();
         });
-        scrim.addEventListener("click", function () { b.classList.remove("nav-open"); state(); });
+        scrim.addEventListener("click", function () {
+          b.classList.remove("nav-open");
+          state();
+        });
         nav.addEventListener("click", function (e) {
-          if (e.target.closest('button[data-a="tab"]')) { b.classList.remove("nav-open"); state(); }
+          if (e.target.closest('button[data-a="tab"]')) {
+            b.classList.remove("nav-open");
+            state();
+          }
         });
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") { b.classList.remove("nav-open"); state(); }
+          if (e.key === "Escape") {
+            b.classList.remove("nav-open");
+            state();
+          }
         });
-        wide.addEventListener && wide.addEventListener("change", function () { b.classList.remove("nav-open"); state(); });
+        wide.addEventListener &&
+          wide.addEventListener("change", function () {
+            b.classList.remove("nav-open");
+            state();
+          });
         var mo = new MutationObserver(sync);
         mo.observe(main, { attributes: true, attributeFilter: ["hidden"] });
         mo.observe(tv, { attributes: true, attributeFilter: ["hidden"] });
-        mo.observe(nav, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+        mo.observe(nav, {
+          attributes: true,
+          subtree: true,
+          attributeFilter: ["aria-selected"],
+        });
         sync();
+      })();
+
+      (function () {
+        var confirmed = false;
+        document.addEventListener(
+          "click",
+          function (e) {
+            var btn = e.target.closest('[data-a="logout"]');
+            if (!btn) return;
+            if (confirmed) {
+              confirmed = false;
+              return;
+            } // klik ulang setelah dikonfirmasi: biarkan lolos
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            Swal.fire({
+              title: "Keluar dari akun?",
+              text: "Anda perlu masuk lagi untuk membuka jurnal.",
+              icon: "question",
+              showCancelButton: true,
+              confirmButtonText: "Ya, keluar",
+              cancelButtonText: "Batal",
+              confirmButtonColor: "#0f5d6b",
+              reverseButtons: true,
+              focusCancel: true,
+            }).then(function (r) {
+              if (r.isConfirmed) {
+                confirmed = true;
+                btn.click();
+              }
+            });
+          },
+          true,
+        );
       })();
     </script>
   </body>

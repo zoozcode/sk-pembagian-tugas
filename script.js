@@ -953,7 +953,7 @@ async function init(){
   }
   if(!S.db)setConn('bad','penyimpanan tidak aktif');
   else if(!S.canWrite)setConn('bad','mode baca');
-  else setConn('ok',window.JT_MODE==='lokal'?'mode lokal (demo)':'tersimpan di cloud');
+  else setConn('ok',window.JT_MODE==='lokal'?'mode lokal (demo)':'');
   resub();
   await restoreSession();
 }
